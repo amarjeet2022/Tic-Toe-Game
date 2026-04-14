@@ -1,6 +1,5 @@
 let currentPlayer = "X";
 let gameStatus = "ongoing";
-
 let board = ["", "", "", "", "", "", "", "", ""];
 
 const cells = document.querySelectorAll(".cell");
@@ -21,20 +20,20 @@ const handleCellClick = (e) => {
   const clickedCell = e.target;
   const clickedCellIndex = clickedCell.getAttribute("data-id");
 
-  if (board[clickedCellIndex] !== "" || gameStatus !== "onagoing") {
+  if (board[clickedCellIndex] !== "" || gameStatus !== "ongoing") {
     return;
   }
 
   board[clickedCellIndex] = currentPlayer;
 
-  clickedCell.inner.HTML = currentPlayer;
+  clickedCell.innerHTML = currentPlayer;
 
   if (checkWin()) {
     gameStatus = `${currentPlayer} Wins!`;
     statusDisplay.innerHTML = `${currentPlayer} Wins!`;
   } else if (board.every((cell) => cell !== "")) {
     gameStatus = "draw";
-    statusDisplay.inner = `Game ends in a Draw`;
+    statusDisplay.innerHTML = `Game ends in a Draw`;
   } else {
     currentPlayer = currentPlayer === "X" ? "O" : "X";
     statusDisplay.innerHTML = ` Player ${currentPlayer} turn`;
